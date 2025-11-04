@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title><%= filename %></title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="bg-zinc-950 text-gray-100 p-10">
+  <a href="/" class="text-indigo-400 hover:underline">← Back to Tasks</a>
+
+  <div class="bg-zinc-900 p-8 mt-6 rounded-2xl border border-zinc-800 shadow-2xl max-w-3xl mx-auto">
+    <form action="/edit" method="post" class="space-y-6">
+
+      <!-- Hidden real value -->
+      <input type="hidden" name="previous" value="<%= filename %>">
+
+      <div>
+        <label class="block mb-2 text-sm text-gray-400">Current Filename</label>
+        <input
+          class="block w-full px-4 py-3 bg-zinc-800 rounded-lg outline-none border border-zinc-700 text-gray-500"
+          type="text"
+          value="<%= filename %>"
+          disabled
+        />
+      </div>
+
+      <div>
+        <label class="block mb-2 text-sm text-gray-400">New Filename</label>
+        <input
+          class="block w-full px-4 py-3 bg-zinc-800 rounded-lg outline-none border border-zinc-700 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition placeholder-gray-500 text-gray-200"
+          type="text"
+          name="Newtitle"
+          placeholder="Enter new name (with .txt)"
+          required
+        />
+      </div>
+
+      <button
+        type="submit"
+        class="w-full bg-yellow-600 hover:bg-yellow-700 active:bg-yellow-800 text-white font-semibold py-3 rounded-lg transition shadow-md hover:shadow-lg">
+        Update Filename
+      </button>
+    </form>
+  </div>
+</body>
+</html>

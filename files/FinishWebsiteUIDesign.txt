@@ -1,0 +1,7 @@
+Complete the final layout for the Task Manager dashboard using Tailwind CSS.
+
+Add spacing between cards
+
+Adjust hover states for buttons
+
+Test responsiveness on mobile and desktop

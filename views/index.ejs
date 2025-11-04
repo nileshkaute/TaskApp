@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Task Manager</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="bg-zinc-950 text-gray-100 min-h-screen flex items-center justify-center px-4">
+  <div class="container w-full max-w-6xl flex flex-col md:flex-row items-start justify-between gap-10 py-14">
+
+    <!-- Form Section -->
+    <div class="form bg-zinc-900/80 backdrop-blur-sm p-10 rounded-2xl shadow-2xl border border-zinc-800/70 w-full md:w-1/2">
+      <h1 class="text-4xl font-bold mb-10 text-center tracking-wide text-gray-100">
+        📝 Add New Task
+      </h1>
+
+      <form action="/create" method="post" class="space-y-7">
+        <div>
+          <label class="block mb-2 text-sm text-gray-400">Title</label>
+          <input
+            type="text"
+            name="title"
+            placeholder="e.g. Complete project report"
+            required
+            class="block w-full px-4 py-3 bg-zinc-800 rounded-lg border border-zinc-700 outline-none 
+                   focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition text-gray-200 
+                   placeholder-gray-500"
+          />
+        </div>
+
+        <div>
+          <label class="block mb-2 text-sm text-gray-400">Task Details</label>
+          <textarea
+            name="details"
+            placeholder="Describe the task in detail..."
+            required
+            class="block w-full px-4 py-3 bg-zinc-800 rounded-lg border border-zinc-700 outline-none 
+                   focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition text-gray-200 
+                   placeholder-gray-500 h-32 resize-none"
+          ></textarea>
+        </div>
+
+        <button
+          type="submit"
+          class="w-full bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 text-white font-semibold 
+                 py-3 rounded-lg transition shadow-md hover:shadow-lg"
+        >
+          Save Task
+        </button>
+      </form>
+    </div>
+
+    <!-- Task Section -->
+    <div class="tasks w-full md:w-1/2 bg-zinc-900/50 p-10 rounded-2xl border border-zinc-800/70 shadow-2xl">
+      <h2 class="text-3xl font-semibold mb-8 text-gray-100 border-b border-zinc-700 pb-3">
+        📋 Your Tasks
+      </h2>
+
+      <div class="space-y-5">
+        <% if (files.length > 0) { %>
+          <% files.forEach(function(file) { %>
+            <div class="p-5 bg-zinc-800 rounded-lg border border-zinc-700 hover:border-indigo-500 
+                        transition duration-200 group">
+              <h3 class="text-xl font-semibold text-indigo-400 group-hover:text-indigo-300">
+                <%= file.replace('.txt', '') %>
+              </h3>
+              <div class="mt-2 flex  gap-8">
+                <a href="/files/<%= file %>" 
+                   class="text-sm text-gray-400 hover:text-indigo-400 transition">
+                   Read more
+                </a>
+                <a href="/edit/<%= file %>" 
+                   class="text-sm text-yellow-400 hover:text-yellow-300 transition">
+                   Edit Filename
+                </a>
+              </div>
+            </div>
+          <% }) %>
+        <% } else { %>
+          <h3 class="text-gray-400 text-center text-lg">No tasks available</h3>
+        <% } %>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
